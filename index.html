@@ -95,12 +95,12 @@
         <div class="app-hero-banner rounded-3xl p-5 shadow-2xl border gold-border text-white space-y-3.5 relative overflow-hidden">
             <div class="space-y-1">
                 <h2 class="text-xl sm:text-2xl font-black tracking-wide gold-text">Ordene ahora mismo</h2>
-                <p class="text-xs text-slate-200 font-medium">Combos, mercado y electrodomésticos directo a la puerta de tu hogar.</p>
+                <p class="text-xs text-slate-200 font-medium">Combos y mercado directo a la puerta de tu hogar.</p>
             </div>
             
             <!-- Barra de Búsqueda integrada dentro del banner -->
             <div class="relative">
-                <input type="text" id="search-input" oninput="filterProducts()" placeholder="Busca productos, combos o electro..." class="w-full bg-[#1A1A1A]/90 backdrop-blur-md text-white placeholder-slate-400 text-xs rounded-2xl py-3.5 pl-11 pr-4 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#DFB55B] transition border gold-border">
+                <input type="text" id="search-input" oninput="filterProducts()" placeholder="Busca productos o combos..." class="w-full bg-[#1A1A1A]/90 backdrop-blur-md text-white placeholder-slate-400 text-xs rounded-2xl py-3.5 pl-11 pr-4 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#DFB55B] transition border gold-border">
                 <div class="absolute left-4 top-4 gold-text text-sm">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
@@ -117,7 +117,7 @@
             </div>
         </div> 
 
-        <!-- APARTADO DE REMESAS ACTIVAS (CORRECTO SEGÚN TUS REGLAS) -->
+        <!-- APARTADO DE REMESAS ACTIVAS -->
         <section class="bg-[#0A261D] rounded-2xl p-4 text-white shadow-xl relative overflow-hidden border gold-border">
             <div class="absolute right-[-10px] bottom-[-20px] text-[#DFB55B]/5 text-8xl pointer-events-none">
                 <i class="fa-solid fa-money-bill-transfer"></i>
@@ -142,7 +142,7 @@
                         <div class="text-xs font-extrabold text-white">Cada 55 entrego 50 USD</div>
                     </div>
                 </div> 
-                <a href="https://wa.me/5355252891?text=%C2%A1Hola!%20Quiero%20gestionar%20una%20remesa%20en%20G%C3%cira%20de%20Melena.%20%C2%BFCu%C3%A1l%20es%20el%20proceso%3F" target="_blank" class="w-full btn-gold-depth font-black py-2.5 px-3 rounded-xl shadow-md transition flex items-center justify-center space-x-1.5 text-[11px] uppercase tracking-wider">
+                <a href="https://wa.me/5355252891?text=%C2%A1Hola!%20Quiero%20gestionar%20una%20remesa%20en%20G%C3%BCira%20de%20Melena.%20%C2%BFCu%C3%A1l%20es%20el%20proceso%3F" target="_blank" class="w-full btn-gold-depth font-black py-2.5 px-3 rounded-xl shadow-md transition flex items-center justify-center space-x-1.5 text-[11px] uppercase tracking-wider">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
                     <span>Gestionar Remesa Directo al WhatsApp</span>
                 </a>
@@ -157,17 +157,13 @@
                 </h3>
                 <span class="text-[9px] bg-[#DFB55B]/20 gold-text border gold-border px-2 py-0.5 rounded-full font-bold">¡Envío Rápido!</span>
             </div>
-            <!-- Grid de Zona Caliente (Destacados) -->
-            <div id="hot-zone-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Se rellena automáticamente con JS o productos destacados -->
-            </div>
+            <div id="hot-zone-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
         
         <!-- Pestañas de Categorías -->
         <div id="categories-section" class="flex overflow-x-auto space-x-2 pb-1 pt-1 no-scrollbar text-xs">
             <button onclick="filterCategory('all', this)" class="cat-btn px-3 py-1.5 btn-gold-depth font-black rounded-xl shadow-sm whitespace-nowrap transition transform active:scale-95">✨ Todos</button>
             <button onclick="filterCategory('combos', this)" class="cat-btn px-3 py-1.5 bg-[#141414] border gold-border gold-text font-semibold rounded-xl shadow-sm hover:bg-[#222] whitespace-nowrap transition">🎁 Combos</button>
-            <button onclick="filterCategory('electrodomesticos', this)" class="cat-btn px-3 py-1.5 bg-[#141414] border gold-border gold-text font-semibold rounded-xl shadow-sm hover:bg-[#222] whitespace-nowrap transition">⚡ Electros</button>
             <button onclick="filterCategory('despensa', this)" class="cat-btn px-3 py-1.5 bg-[#141414] border gold-border gold-text font-semibold rounded-xl shadow-sm hover:bg-[#222] whitespace-nowrap transition">🛒 Despensa</button>
             <button onclick="filterCategory('carnes', this)" class="cat-btn px-3 py-1.5 bg-[#141414] border gold-border gold-text font-semibold rounded-xl shadow-sm hover:bg-[#222] whitespace-nowrap transition">🥩 Carnes</button>
             <button onclick="filterCategory('basicos', this)" class="cat-btn px-3 py-1.5 bg-[#141414] border gold-border gold-text font-semibold rounded-xl shadow-sm hover:bg-[#222] whitespace-nowrap transition">🥚 Básicos</button>
@@ -176,9 +172,7 @@
         </div> 
 
         <!-- Grid de Productos -->
-        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            <!-- Renderizado dinámico vía JS -->
-        </div> 
+        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div> 
 
         <!-- Carrito y Formulario de Envío -->
         <div id="cart-section" class="marble-card rounded-2xl shadow-xl p-4 sm:p-6 mt-8 space-y-4">
@@ -192,12 +186,11 @@
                 <span id="cart-count" class="bg-[#DFB55B]/20 text-[#AA8230] border gold-border text-[10px] px-2 py-0.5 rounded-full font-bold">0 items</span>
             </div> 
 
-            <!-- Lista de Artículos -->
             <div id="cart-items" class="divide-y divide-amber-900/10 max-h-48 overflow-y-auto pr-1 text-xs">
                 <p class="text-slate-500 py-6 text-center font-medium">Tu carrito está vacío</p>
             </div> 
 
-            <!-- Formulario Actualizado: Quién paga (Exterior) y Quién recibe (Cuba) -->
+            <!-- Formulario: Quién paga (Exterior) y Quién recibe (Cuba) -->
             <div class="bg-white rounded-xl p-3.5 border gold-border space-y-3 shadow-sm">
                 <div class="flex items-center space-x-1.5 text-[#AA8230] font-black text-[11px] uppercase tracking-wider">
                     <i class="fa-solid fa-file-invoice-dollar"></i>
@@ -256,13 +249,12 @@
                 </div>
             </div> 
 
-            <!-- Botón Enviar WhatsApp con Notificación Interna -->
+            <!-- Botón Enviar WhatsApp -->
             <button onclick="sendWhatsApp()" class="w-full btn-gold-depth font-black py-3 px-3 rounded-xl shadow-md transition transform active:scale-95 flex items-center justify-center space-x-2 text-xs uppercase tracking-wider">
                 <i class="fa-brands fa-whatsapp text-lg"></i>
                 <span>Enviar pedido por WhatsApp</span>
             </button>
 
-            <!-- Alerta visual de éxito dentro de la página -->
             <div id="order-success-alert" class="hidden bg-[#0A261D] text-[#DFB55B] border gold-border rounded-xl p-3 text-center text-xs font-bold space-y-1 shadow-lg">
                 <i class="fa-solid fa-circle-check text-base text-[#DFB55B]"></i>
                 <p class="text-white text-sm">¡Pedido enviado con éxito!</p>
@@ -274,28 +266,23 @@
     <!-- Barra de Navegación Inferior Estilo App -->
     <nav aria-label="Navegación inferior" class="fixed bottom-0 left-0 right-0 bg-[#111111]/95 backdrop-blur-lg border-t gold-border py-2 px-4 z-40 max-w-lg mx-auto md:max-w-4xl">
         <div class="flex justify-around items-center text-center">
-            <!-- Categorías -->
             <a href="#categories-section" class="text-slate-400 hover:text-[#DFB55B] flex flex-col items-center space-y-1 transition text-[10px] font-bold">
                 <i class="fa-solid fa-grid-2 text-base"></i>
                 <span>Categorías</span>
             </a>
-            <!-- Buscar -->
             <a href="#" onclick="document.getElementById('search-input').focus(); return false;" class="text-slate-400 hover:text-[#DFB55B] flex flex-col items-center space-y-1 transition text-[10px] font-bold">
                 <i class="fa-solid fa-magnifying-glass text-base"></i>
                 <span>Buscar</span>
             </a>
-            <!-- Botón Central de Inicio (Home con relieve dorado) -->
             <div class="relative -top-3">
                 <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-black shadow-lg border-2 border-[#111] transition transform active:scale-95">
                     <i class="fa-solid fa-house text-base font-black"></i>
                 </a>
             </div>
-            <!-- Ayuda / WhatsApp -->
             <a href="https://wa.me/5355252891" target="_blank" class="text-slate-400 hover:text-[#DFB55B] flex flex-col items-center space-y-1 transition text-[10px] font-bold">
                 <i class="fa-solid fa-headset text-base"></i>
                 <span>Ayuda</span>
             </a>
-            <!-- Carrito -->
             <a href="#cart-section" class="text-slate-400 hover:text-[#DFB55B] flex flex-col items-center space-y-1 transition text-[10px] font-bold relative">
                 <i class="fa-solid fa-cart-shopping text-base"></i>
                 <span>Carrito</span>
@@ -311,29 +298,16 @@
         </div>
     </footer> 
 
-    <!-- Script JavaScript -->
     <script>
         var products = [
-            // --- NUEVO COMBO AGREGADO ($60 USD) ---
-            { id: 104, name: "Combo Rapicombo $60 USD", priceUSD: 60, category: "combos", unit: "combo", hot: true, description: "2 Bolsas de Arroz (2.2 lb c/u), 1 Paquete de Pollo (10 lb), 1 Cartón de Huevo, 1 Pomo de Aceite, 1 Paquete de Salchicha, 1 tubito de Picadillo, 1 Bolsa de Azúcar (2.2 lb c/u), 1 Latica de Atún, 2 Sopas instantáneas, 1 Pasta de dientes, 2 Gel de Baño, 1 Estuche de Papel. (Acepta Zelle / Pago al recibir)", image: "1000355169.jpg" },
-
             // --- COMBOS (USD) ---
+            { id: 104, name: "Combo Rapicombo $60 USD", priceUSD: 60, category: "combos", unit: "combo", hot: true, description: "2 Bolsas de Arroz (2.2 lb c/u), 1 Paquete de Pollo (10 lb), 1 Cartón de Huevo, 1 Pomo de Aceite, 1 Paquete de Salchicha, 1 tubito de Picadillo, 1 Bolsa de Azúcar (2.2 lb c/u), 1 Latica de Atún, 2 Sopas instantáneas, 1 Pasta de dientes, 2 Gel de Baño, 1 Estuche de Papel. (Acepta Zelle / Pago al recibir)", image: "1000355169.jpg" },
+            { id: 105, name: "Combo 170 USD", priceUSD: 170, category: "combos", unit: "combo", hot: false, description: "Pierna/pernil, 2 paquetes de pollo, carne/corte adicional, arroz, frijoles, aceite, café, refresco/espumoso, papas y aseo.", image: "1000384214.jpg" },
+            { id: 106, name: "combo 150 usd", priceUSD: 150, category: "combos", unit: "combo", hot: false, description: "Arroz Plato Rico, piezas de cerdo, pomos de aceite, cartón de huevos, leche en polvo, galletas, picadillos/embutidos, mayonesa y conservas.", image: "1000382991.jpg" },
             { id: 100, name: "Combo Surtido Especial", priceUSD: 85, category: "combos", unit: "combo", hot: true, description: "22 lb arroz, 11 lb frijoles, 1 cartón de huevo, 1 pomo de aceite, 5 lb carne de puerco, 5 hamburguesas, 2 picadillos y 1 paquete de pollo de 10 lb.", image: "1000351816.jpg" },
             { id: 101, name: "Combo Cárnico #2 La Habana", priceUSD: 150, category: "combos", unit: "combo", hot: true, description: "15 lb pernil/paleta, 1 kg ternera de res, 10 lb pollo muslo, 3 lb chuleta, 5 lb costilla, 2x 400g picadillo, 800g mortadella, 2x 340g jamonilla, 2x 185g atún, 1 cartón de huevos + Regalo.", image: "1000353139.jpg" },
             { id: 102, name: "Combo Económico de 70 USD", priceUSD: 70, category: "combos", unit: "combo", description: "10 lb de frijoles, 10 lb de arroz, 2 espaguetis, paquete de pollo 10 lb, 3 picadillos, 2 paquetes de perrito, 1 pomo de mayonesa, 1 pomo de aceite.", image: "1000353146.jpg" },
             { id: 103, name: "COMBO #53", priceUSD: 190, category: "combos", unit: "combo", description: "4 pomos de aceite, 2 cartones de huevos, 25 lb de carne y 20 lb de pollo.", image: "1000353152.jpg" }, 
-
-            // --- ELECTRODOMÉSTICOS (USD) ---
-            { id: 201, name: "Batidora saco", priceUSD: 22, category: "electrodomesticos", unit: "unidad", description: "Batidora de alta eficiencia.", image: "batidora.jpg" },
-            { id: 202, name: "Cafetera saco 3 tasas", priceUSD: 22, category: "electrodomesticos", unit: "unidad", description: "Cafetera para 3 tasas.", image: "cafetera.jpg" },
-            { id: 203, name: "Fogón inducción", priceUSD: 26, category: "electrodomesticos", unit: "unidad", description: "Fogón de inducción moderno.", image: "fogon_induxion.jpg" },
-            { id: 204, name: "Fogón infrarrojo", priceUSD: 26, category: "electrodomesticos", unit: "unidad", description: "Fogón infrarrojo rápido y seguro.", image: "fogon_infrarrojo.jpg" },
-            { id: 205, name: "Freidora de aire challenger", priceUSD: 60, category: "electrodomesticos", unit: "unidad", description: "Freidora de aire marca Challenger.", image: "freidora_aire.jpg" },
-            { id: 206, name: "Lavadora automática", priceUSD: 230, category: "electrodomesticos", unit: "unidad", description: "Lavadora automática de gran capacidad.", image: "lavadora.jpg" },
-            { id: 207, name: "Microwave", priceUSD: 90, category: "electrodomesticos", unit: "unidad", description: "Microondas digital.", image: "microwave.jpg" },
-            { id: 208, name: "Olla arrocera", priceUSD: 24, category: "electrodomesticos", unit: "unidad", description: "Olla arrocera eléctrica automática.", image: "olla_arrocera.jpg" },
-            { id: 209, name: "Olla presión 5 litros 3 válvulas", priceUSD: 22, category: "electrodomesticos", unit: "unidad", description: "Olla de presión 5L con 3 válvulas de seguridad.", image: "olla_presion.jpg" },
-            { id: 210, name: "Ventilador de pared pulox", priceUSD: 30, category: "electrodomesticos", unit: "unidad", description: "Ventilador de pared marca Pulox.", image: "ventilador_pared.jpg" }, 
 
             // --- DESPENSA (CUP) ---
             { id: 1, name: "Arroz", price: 390, category: "despensa", unit: "libra", image: "arroz.jpg" },
@@ -395,7 +369,6 @@
         var cart = {};
         var exchangeRate = 970; 
         var marketCommissionUSD = 25; 
-        var electroCommissionUSD = 10;
         var currentCategory = 'all'; 
 
         function renderHotZone() {
@@ -547,10 +520,8 @@
             container.innerHTML = '';
             var subtotalCUP = 0;
             var totalCombosUSD = 0;
-            var totalElectrosUSD = 0;
             var totalCount = 0;
             var hasMarketItems = false;
-            var hasElectroItems = false;
             
             var keys = Object.keys(cart);
             if (keys.length === 0) {
@@ -586,12 +557,7 @@
                 
                 if (product.priceUSD) {
                     var itemTotalUSD = product.priceUSD * qty;
-                    if (product.category === 'electrodomesticos') {
-                        totalElectrosUSD += itemTotalUSD;
-                        hasElectroItems = true;
-                    } else {
-                        totalCombosUSD += itemTotalUSD;
-                    }
+                    totalCombosUSD += itemTotalUSD;
                     itemDiv.innerHTML = 
                         '<div>' +
                             '<p class="font-black text-[#111]">' + product.name + '</p>' +
@@ -620,8 +586,7 @@
             
             var marketSubtotalUSD = subtotalCUP / exchangeRate;
             var appliedMarketCommission = hasMarketItems ? marketCommissionUSD : 0;
-            var appliedElectroCommission = hasElectroItems ? electroCommissionUSD : 0;
-            var finalTotalUSD = marketSubtotalUSD + appliedMarketCommission + appliedElectroCommission + totalCombosUSD + totalElectrosUSD;
+            var finalTotalUSD = marketSubtotalUSD + appliedMarketCommission + totalCombosUSD;
             
             countEl.innerText = totalCount + (totalCount > 1 ? ' items' : ' item');
             
@@ -641,25 +606,11 @@
                         '<span class="font-bold text-[#AA8230]">$' + appliedMarketCommission.toFixed(2) + ' USD</span>' +
                     '</div>';
             }
-            if (hasElectroItems) {
-                summaryHTML += 
-                    '<div class="flex justify-between text-slate-600">' +
-                        '<span>Comisión electrodomésticos:</span>' +
-                        '<span class="font-bold text-[#AA8230]">$' + appliedElectroCommission.toFixed(2) + ' USD</span>' +
-                    '</div>';
-            }
             if (totalCombosUSD > 0) {
                 summaryHTML += 
                     '<div class="flex justify-between text-slate-600">' +
                         '<span>Combos (USD):</span>' +
                         '<span class="font-bold text-[#111]">$' + totalCombosUSD.toFixed(2) + ' USD</span>' +
-                    '</div>';
-            }
-            if (totalElectrosUSD > 0) {
-                summaryHTML += 
-                    '<div class="flex justify-between text-slate-600">' +
-                        '<span>Electrodomésticos (USD):</span>' +
-                        '<span class="font-bold text-[#111]">$' + totalElectrosUSD.toFixed(2) + ' USD</span>' +
                     '</div>';
             }
             summaryHTML += 
@@ -710,21 +661,14 @@
 
             var subtotalCUP = 0;
             var totalCombosUSD = 0;
-            var totalElectrosUSD = 0;
             var hasMarketItems = false;
-            var hasElectroItems = false;
 
             keys.forEach(function(id) {
                 var product = products.find(function(p) { return p.id == id; });
                 var qty = cart[id];
                 if (product.priceUSD) {
                     var itemTotalUSD = product.priceUSD * qty;
-                    if (product.category === 'electrodomesticos') {
-                        totalElectrosUSD += itemTotalUSD;
-                        hasElectroItems = true;
-                    } else {
-                        totalCombosUSD += itemTotalUSD;
-                    }
+                    totalCombosUSD += itemTotalUSD;
                     message += "• " + encodeURIComponent(product.name) + " x " + qty + " ($" + itemTotalUSD.toFixed(2) + " USD)%0A";
                 } else {
                     hasMarketItems = true;
@@ -736,22 +680,15 @@
 
             var marketSubtotalUSD = subtotalCUP / exchangeRate;
             var appliedMarketCommission = hasMarketItems ? marketCommissionUSD : 0;
-            var appliedElectroCommission = hasElectroItems ? electroCommissionUSD : 0;
-            var finalTotalUSD = marketSubtotalUSD + appliedMarketCommission + appliedElectroCommission + totalCombosUSD + totalElectrosUSD;
+            var finalTotalUSD = marketSubtotalUSD + appliedMarketCommission + totalCombosUSD;
 
             message += "%0A*--- RESUMEN ---*%0A";
             if (hasMarketItems) {
                 message += "Subtotal Mercado: " + subtotalCUP.toLocaleString() + " CUP (" + marketSubtotalUSD.toFixed(2) + " USD)%0A";
                 message += "Comisión mercado: $" + appliedMarketCommission.toFixed(2) + " USD%0A";
             }
-            if (hasElectroItems) {
-                message += "Comisión electrodomésticos: $" + appliedElectroCommission.toFixed(2) + " USD%0A";
-            }
             if (totalCombosUSD > 0) {
                 message += "Combos (USD): $" + totalCombosUSD.toFixed(2) + " USD%0A";
-            }
-            if (totalElectrosUSD > 0) {
-                message += "Electrodomésticos (USD): $" + totalElectrosUSD.toFixed(2) + " USD%0A";
             }
             message += "💰 *Total a pagar:* $" + finalTotalUSD.toFixed(2) + " USD";
 
@@ -769,6 +706,7 @@
             setTimeout(function() {
                 cart = {};
                 renderCart();
+                renderHotZone();
                 renderProducts(currentCategory, document.getElementById('search-input').value);
                 document.getElementById('payer-name').value = '';
                 document.getElementById('payer-phone').value = '';
